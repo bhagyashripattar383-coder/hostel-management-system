@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="card">
+    <h2>Student Dashboard</h2>
+
+    <p id="info"></p>
+
+    <input id="comp" placeholder="Enter Complaint">
+    <button onclick="addComplaint()">Submit</button>
+
+    <button onclick="logout()">Logout</button>
+</div>
+
+<script>
+let students = JSON.parse(localStorage.getItem("students")) || [];
+let user = localStorage.getItem("currentUser");
+
+let s = students.find(x=>x.username==user);
+
+info.innerText = s ?
+`Name:${s.name} Room:${s.room} Fees:${s.fees}` :
+"No Data";
+
+function addComplaint(){
+    if(!s) return;
+
+    s.complaints.push(comp.value);
+    localStorage.setItem("students", JSON.stringify(students));
+    alert("Added");
+}
+
+function logout(){
+    location.href="index.html";
+}
+</script>
+
+</body>
+</html>

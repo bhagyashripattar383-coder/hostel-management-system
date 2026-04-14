@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Warden</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="card">
+    <h2>Warden Dashboard</h2>
+
+    <input id="name" placeholder="Name">
+    <input id="room" placeholder="Room">
+    <input id="suser" placeholder="Student Username">
+    <input id="puser" placeholder="Parent Username">
+    <input id="fees" placeholder="Fees">
+
+    <button onclick="addStudent()">Add</button>
+
+    <ul id="list"></ul>
+
+    <button onclick="logout()">Logout</button>
+</div>
+
+<script>
+let students = JSON.parse(localStorage.getItem("students")) || [];
+
+// ADD STUDENT
+function addStudent(){
+    let studentName = document.getElementById("name").value;
+    let roomNo = document.getElementById("room").value;
+    let studentUser = document.getElementById("suser").value;
+    let parentUser = document.getElementById("puser").value;
+    let feesAmt = document.getElementById("fees").value;
+
+    let student = {
+        name: studentName,
+        room: roomNo,
+        username: studentUser,
+        parent: parentUser,
+        fees: feesAmt,
+        complaints: []
+    };
+
+    students.push(student);
+
+    save();
+    display();
+}
+
+// DISPLAY STUDENTS
+function display(){
+    let list = document.getElementById("list");
+    list.innerHTML = "";
+
+    students.forEach((s,i)=>{
+        list.innerHTML += `
+        <li>
+        ${s.name} | Room:${s.room}
+        <br>
+        <button onclick="del(${i})">Delete</button>
+        </li>`;
+    });
+}
+
+// DELETE STUDENT
+function del(i){
+    students.splice(i,1);
+    save();
+    display();
+}
+
+// SAVE DATA
+function save(){
+    localStorage.setItem("students", JSON.stringify(students));
+}
+
+// LOGOUT
+function logout(){
+    location.href="index.html";
+}
+
+// LOAD DATA ON PAGE OPEN
+display();
+</script>
+
+</body>
+</html>

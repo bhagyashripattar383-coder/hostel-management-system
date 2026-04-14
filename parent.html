@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Parent</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="card">
+    <h2>Parent Dashboard</h2>
+
+    <p id="info"></p>
+    <ul id="list"></ul>
+
+    <button onclick="logout()">Logout</button>
+</div>
+
+<script>
+let students = JSON.parse(localStorage.getItem("students")) || [];
+let user = localStorage.getItem("currentUser");
+
+let s = students.find(x=>x.parent==user);
+
+info.innerText = s ?
+`Child:${s.name} Room:${s.room} Fees:${s.fees}` :
+"No Data";
+
+if(s){
+    s.complaints.forEach(c=>{
+        list.innerHTML+=`<li>${c}</li>`;
+    });
+}
+
+function logout(){
+    location.href="index.html";
+}
+</script>
+
+</body>
+</html>
