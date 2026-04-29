@@ -1,42 +1,61 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Student</title>
-    <link rel="stylesheet" href="style.css">
+<title>Student</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <div class="card">
-    <h2>Student Dashboard</h2>
+<h2>Student Dashboard</h2>
 
-    <p id="info"></p>
+<p id="info"></p>
 
-    <input id="comp" placeholder="Enter Complaint">
-    <button onclick="addComplaint()">Submit</button>
+<input id="comp" placeholder="Complaint">
+<button onclick="addComplaint()">Submit</button>
 
-    <button onclick="logout()">Logout</button>
+<button onclick="payFees()">Pay Fees</button>
+
+<button onclick="logout()">Logout</button>
 </div>
 
 <script>
 let students = JSON.parse(localStorage.getItem("students")) || [];
 let user = localStorage.getItem("currentUser");
 
-let s = students.find(x=>x.username==user);
+let s = students.find(x => x.username === user);
 
-info.innerText = s ?
-`Name:${s.name} Room:${s.room} Fees:${s.fees}` :
-"No Data";
+let info = document.getElementById("info");
+
+if(s){
+info.innerText = `Name: ${s.name} Room: ${s.room} Fees: ${s.fees}`;
+}else{
+info.innerText = "No Data";
+}
 
 function addComplaint(){
-    if(!s) return;
+if(!s) return;
 
-    s.complaints.push(comp.value);
-    localStorage.setItem("students", JSON.stringify(students));
-    alert("Added");
+let comp = document.getElementById("comp").value;
+
+s.complaints.push(comp);
+localStorage.setItem("students", JSON.stringify(students));
+alert("Complaint Added");
+}
+
+function payFees(){
+if(!s) return;
+
+s.fees = 0;
+localStorage.setItem("students", JSON.stringify(students));
+
+info.innerText = `Name: ${s.name} Room: ${s.room} Fees: ${s.fees}`;
+alert("Fees Paid");
 }
 
 function logout(){
-    location.href="index.html";
+localStorage.removeItem("currentUser");
+location.href="index.html";
 }
 </script>
 

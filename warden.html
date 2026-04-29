@@ -1,86 +1,80 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Warden</title>
-    <link rel="stylesheet" href="style.css">
+<title>Warden</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <div class="card">
-    <h2>Warden Dashboard</h2>
+<h2>Warden Dashboard</h2>
 
-    <input id="name" placeholder="Name">
-    <input id="room" placeholder="Room">
-    <input id="suser" placeholder="Student Username">
-    <input id="puser" placeholder="Parent Username">
-    <input id="fees" placeholder="Fees">
+<input id="name" placeholder="Name">
+<input id="room" placeholder="Room">
+<input id="suser" placeholder="Student Username">
+<input id="puser" placeholder="Parent Username">
+<input id="fees" placeholder="Fees">
 
-    <button onclick="addStudent()">Add</button>
+<button onclick="addStudent()">Add</button>
 
-    <ul id="list"></ul>
+<table border="1" width="100%">
+<thead>
+<tr><th>Name</th><th>Room</th><th>Fees</th><th>Action</th></tr>
+</thead>
+<tbody id="list"></tbody>
+</table>
 
-    <button onclick="logout()">Logout</button>
+<button onclick="logout()">Logout</button>
 </div>
 
 <script>
 let students = JSON.parse(localStorage.getItem("students")) || [];
 
-// ADD STUDENT
 function addStudent(){
-    let studentName = document.getElementById("name").value;
-    let roomNo = document.getElementById("room").value;
-    let studentUser = document.getElementById("suser").value;
-    let parentUser = document.getElementById("puser").value;
-    let feesAmt = document.getElementById("fees").value;
+let student = {
+name: document.getElementById("name").value.trim(),
+room: document.getElementById("room").value.trim(),
+username: document.getElementById("suser").value.trim(),
+parent: document.getElementById("puser").value.trim(),
+fees: document.getElementById("fees").value.trim(),
+complaints:[]
+};
 
-    let student = {
-        name: studentName,
-        room: roomNo,
-        username: studentUser,
-        parent: parentUser,
-        fees: feesAmt,
-        complaints: []
-    };
-
-    students.push(student);
-
-    save();
-    display();
+students.push(student);
+save();
+display();
 }
 
-// DISPLAY STUDENTS
 function display(){
-    let list = document.getElementById("list");
-    list.innerHTML = "";
+let list = document.getElementById("list");
+list.innerHTML="";
 
-    students.forEach((s,i)=>{
-        list.innerHTML += `
-        <li>
-        ${s.name} | Room:${s.room}
-        <br>
-        <button onclick="del(${i})">Delete</button>
-        </li>`;
-    });
+students.forEach((s,i)=>{
+list.innerHTML+=`
+<tr>
+<td>${s.name}</td>
+<td>${s.room}</td>
+<td>${s.fees}</td>
+<td><button onclick="del(${i})">Delete</button></td>
+</tr>`;
+});
 }
 
-// DELETE STUDENT
 function del(i){
-    students.splice(i,1);
-    save();
-    display();
+students.splice(i,1);
+save();
+display();
 }
 
-// SAVE DATA
 function save(){
-    localStorage.setItem("students", JSON.stringify(students));
+localStorage.setItem("students", JSON.stringify(students));
 }
 
-// LOGOUT
 function logout(){
-    location.href="index.html";
+localStorage.removeItem("currentUser");
+location.href="index.html";
 }
 
-// LOAD DATA ON PAGE OPEN
 display();
 </script>
 

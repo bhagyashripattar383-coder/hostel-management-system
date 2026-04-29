@@ -1,47 +1,52 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Login</title>
-    <link rel="stylesheet" href="style.css">
+<title>Login</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <div class="card">
-    <h2>Login</h2>
+<h2>Hostel Login</h2>
 
-    <select id="role">
-        <option value="warden">Warden</option>
-        <option value="student">Student</option>
-        <option value="parent">Parent</option>
-    </select>
+<select id="role">
+<option value="admin">Admin</option>
+<option value="warden">Warden</option>
+<option value="student">Student</option>
+<option value="parent">Parent</option>
+</select>
 
-    <input id="username" placeholder="Username">
-    <input id="password" type="password" placeholder="Password">
+<input id="username" placeholder="Username">
+<input id="password" type="password" placeholder="Password">
 
-    <button onclick="login()">Login</button>
+<button onclick="login()">Login</button>
 </div>
 
 <script>
 const users = [
-    {role:"warden", username:"warden", password:"123"},
-    {role:"student", username:"student1", password:"123"},
-    {role:"parent", username:"parent1", password:"123"}
+{role:"admin", username:"admin", password:"123"},
+{role:"warden", username:"warden", password:"123"},
+{role:"student", username:"student1", password:"123"},
+{role:"parent", username:"parent1", password:"123"}
 ];
 
 function login(){
-    let role = document.getElementById("role").value;
-    let user = username.value;
-    let pass = password.value;
+let role = document.getElementById("role").value;
+let user = document.getElementById("username").value.trim();
+let pass = document.getElementById("password").value;
 
-    let found = users.find(u=>u.role==role && u.username==user && u.password==pass);
+let found = users.find(u =>
+u.role==role && u.username==user && u.password==pass
+);
 
-    if(!found){ alert("Invalid Login"); return; }
+if(!found){ alert("Invalid Login"); return; }
 
-    localStorage.setItem("currentUser", user);
+localStorage.setItem("currentUser", user);
 
-    if(role=="warden") location.href="warden.html";
-    if(role=="student") location.href="student.html";
-    if(role=="parent") location.href="parent.html";
+if(role=="admin") location.href="admin.html";
+if(role=="warden") location.href="warden.html";
+if(role=="student") location.href="student.html";
+if(role=="parent") location.href="parent.html";
 }
 </script>
 

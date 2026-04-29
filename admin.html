@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="card">
+<h2>Admin Panel</h2>
+
+<button onclick="viewAll()">View Students</button>
+
+<table border="1" width="100%">
+<tbody id="list"></tbody>
+</table>
+
+<button onclick="logout()">Logout</button>
+</div>
+
+<script>
+let students = JSON.parse(localStorage.getItem("students")) || [];
+
+function viewAll(){
+let list = document.getElementById("list");
+list.innerHTML="";
+
+students.forEach(s=>{
+list.innerHTML+=`
+<tr>
+<td>${s.name}</td>
+<td>${s.room}</td>
+<td>${s.fees}</td>
+</tr>`;
+});
+}
+
+function logout(){
+localStorage.removeItem("currentUser");
+location.href="index.html";
+}
+</script>
+
+</body>
+</html>

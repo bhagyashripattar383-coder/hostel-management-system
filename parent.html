@@ -1,38 +1,42 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Parent</title>
-    <link rel="stylesheet" href="style.css">
+<title>Parent</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <div class="card">
-    <h2>Parent Dashboard</h2>
+<h2>Parent Dashboard</h2>
 
-    <p id="info"></p>
-    <ul id="list"></ul>
+<p id="info"></p>
+<ul id="list"></ul>
 
-    <button onclick="logout()">Logout</button>
+<button onclick="logout()">Logout</button>
 </div>
 
 <script>
 let students = JSON.parse(localStorage.getItem("students")) || [];
 let user = localStorage.getItem("currentUser");
 
-let s = students.find(x=>x.parent==user);
+let s = students.find(x => x.parent === user);
 
-info.innerText = s ?
-`Child:${s.name} Room:${s.room} Fees:${s.fees}` :
-"No Data";
+let info = document.getElementById("info");
+let list = document.getElementById("list");
 
 if(s){
-    s.complaints.forEach(c=>{
-        list.innerHTML+=`<li>${c}</li>`;
-    });
+info.innerText = `Child: ${s.name} Room: ${s.room} Fees: ${s.fees}`;
+
+s.complaints.forEach(c=>{
+list.innerHTML += `<li>${c}</li>`;
+});
+}else{
+info.innerText = "No Data";
 }
 
 function logout(){
-    location.href="index.html";
+localStorage.removeItem("currentUser");
+location.href="index.html";
 }
 </script>
 
